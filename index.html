@@ -114,7 +114,14 @@
     .deck-title { position: relative; z-index: 2; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 15px; line-height: 1.08; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
     @media (min-width: 640px) { .deck-kicker { font-size: 10px; padding: 4px 9px; } .deck-title { font-size: 21px; } }
     .deck-hint { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
-    .sub-head { max-width: 640px; margin: 28px auto 0; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.65; color: var(--muted); }
+        .sub-head { max-width: 640px; margin: 28px auto 0; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.65; color: var(--muted); }
+    .hero-stats { max-width: 720px; margin: 28px auto 0; padding-top: 22px; border-top: 1px solid rgba(233,226,206,.18); }
+    .hero-stats-title { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+    .hero-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .hero-stat strong { display: block; font-size: 17px; line-height: 1.3; }
+    .hero-stat span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .hero-stats-note { margin: 14px 0 0; font-size: 11px; color: var(--muted); }
+    @media (max-width: 640px) { .hero-stats-row { grid-template-columns: 1fr; gap: 12px; } }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
 
     /* Seções */
@@ -368,6 +375,15 @@
           <div class="headline-wrap">${t1 || t2 ? `<div class="tags-m">${t1}${t2}</div>` : ''}<h1>${esc(h.headline)}</h1>${t1 || t2 ? `<div class="tags-d">${t1}${t2}</div>` : ''}</div>
           ${deck}
           ${has(h.subheadline) ? `<p class="sub-head">${esc(h.subheadline)}</p>` : ''}
+          <div class="hero-stats">
+            <p class="hero-stats-title">Resultado de cliente, não promessa:</p>
+            <div class="hero-stats-row">
+              <div class="hero-stat"><strong>50%+ de hook rate</strong><span>mais da metade de quem viu o anúncio continuou assistindo · Horse Up</span></div>
+              <div class="hero-stat"><strong>R$ 4,00 → R$ 1,50 por resultado</strong><span>cada contato interessado passou a custar menos da metade · Hausther</span></div>
+              <div class="hero-stat"><strong>250 mil+ views orgânicas</strong><span>no melhor dos 40 vídeos produzidos · Equinutri</span></div>
+            </div>
+            <p class="hero-stats-note">Números informados pelos clientes. O Alex não gerencia as contas de anúncio.</p>
+          </div>
           <div class="cta-row">${waBtn('btn-primary', h.ctaPrimary || 'Solicitar orçamento')}${clientsOn && has(h.ctaSecondary) ? `<a class="btn btn-ghost" href="#cases">${esc(h.ctaSecondary)}</a>` : ''}</div>
         </div>
       </div>`;
